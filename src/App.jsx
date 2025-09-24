@@ -3,7 +3,7 @@ import useSWR from "swr";
 import SearchBar from "./components/SearchBar";
 import WeatherCard from "./components/WeatherCard";
 
- const WEATHER_KEY = "df74f16547611be82d7af0ffc72e5798";
+const WEATHER_KEY = "df74f16547611be82d7af0ffc72e5798";
 const fetcher = (url) => fetch(url).then((res) => res.json());
 
 function App() {
@@ -51,7 +51,7 @@ function App() {
     if (!entry) return;
     if (favorites.includes(entry)) return;
     if (favorites.length >= 5) {
-      alert("⚠️ En fazla 5 favori ekleyebilirsiniz!");
+      alert("En fazla 5 favori ekleyebilirsiniz!");
       return;
     }
     setFavorites([...favorites, entry]);
@@ -65,29 +65,36 @@ function App() {
   return (
     <div
       style={{
-        minHeight: "100vh",
-        width: "628%",
-        background: darkMode
-          ? "linear-gradient(135deg, #1e293b, #0f172a)"
-          : "linear-gradient(135deg, #f8fafc, #e2e8f0)",
-        color: darkMode ? "white" : "#111827",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        fontFamily: "Arial, sans-serif",
-        transition: "all 0.3s ease-in-out",
-      }}
-    >
+         
+    minHeight: "100vh",
+    width: "100vw",
+    background: darkMode
+      ? "linear-gradient(135deg, #1e293b, #0f172a)"
+      : "linear-gradient(135deg, #f8fafc, #e2e8f0)",
+    color: darkMode ? "white" : "#111827",
+    display: "flex",
+    justifyContent: "center",  
+    alignItems: "center",       
+    fontFamily: "Arial, sans-serif",
+    transition: "all 0.3s ease-in-out",
+  }}
+>
+
+     
       <div
-        style={{
-          width: "100%",
-          maxWidth: 500,
-          padding: 24,
-          borderRadius: 16,
-          backgroundColor: darkMode ? "#1e293b" : "white",
-          boxShadow: "0 8px 24px rgba(0,0,0,0.15)",
-        }}
-      >
+  style={{
+    width: "100%",
+    maxWidth: "500px",
+    padding: "24px",
+    borderRadius: "16px",
+    backgroundColor: darkMode ? "#1e293b" : "white",
+    boxShadow: "0 8px 24px rgba(0,0,0,0.15)",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",   
+  }}
+>
+
         <h1
           style={{
             textAlign: "center",
@@ -115,7 +122,7 @@ function App() {
               transition: "0.2s",
             }}
           >
-            {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
+            {darkMode ? " Light Mode" : " Dark Mode"}
           </button>
         </div>
 
@@ -128,7 +135,9 @@ function App() {
           <p style={{ color: "red", textAlign: "center" }}>Şehir bulunamadı!</p>
         )}
         {!data && city && !error && (
-          <p style={{ textAlign: "center" }}>⏳ Yükleniyor...</p>
+          <p style={{ textAlign: "center" }}>
+            Aradığınız şehri size getiriyoruz...
+          </p>
         )}
         {data && data.cod !== "404" && (
           <div style={{ marginTop: 20 }}>
@@ -144,7 +153,7 @@ function App() {
                 padding: "8px 16px",
                 borderRadius: 30,
                 border: "none",
-                backgroundColor: "#3b82f6",
+                backgroundColor: "#3b86f6ff",
                 color: "white",
                 cursor: "pointer",
                 fontWeight: "bold",
@@ -170,7 +179,7 @@ function App() {
               boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
             }}
           >
-            ➕ Favori Şehrim
+            ➕ Favori Şehir Ekle
           </button>
         </div>
 
@@ -181,7 +190,7 @@ function App() {
               gap: 10,
               justifyContent: "center",
               alignItems: "center",
-              marginTop: 16,
+             marginTop: 16,
               flexWrap: "wrap",
             }}
           >
@@ -255,21 +264,21 @@ function App() {
             flexWrap: "wrap",
             justifyContent: "center",
             gap: "10px",
-            marginTop: 24,
+             marginTop: 24,
           }}
         >
           {favorites.map((fav) => (
             <div
               key={fav}
               style={{
-                display: "flex",
+                display: "center",
                 alignItems: "center",
                 backgroundColor: "#3b82f6",
                 color: "white",
                 padding: "6px 14px",
                 borderRadius: "9999px",
                 fontSize: "14px",
-                fontWeight: "500",
+                fontWeight: "500px",
                 boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
               }}
             >
@@ -290,7 +299,7 @@ function App() {
                   color: "white",
                   cursor: "pointer",
                   fontWeight: "bold",
-                  fontSize: "14px",
+                  fontSize: "12px",
                 }}
               >
                 ✕
